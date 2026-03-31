@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HvA Resultaten</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f8;
+    }
+
+    header {
+      background-color: #c6002b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #c6002b;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #a00022;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+
+    .grade {
+      font-size: 40px;
+      font-weight: bold;
+      color: #c6002b;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Hogeschool van Amsterdam - Resultatenportaal
+</header>
+
+<div class="container" id="home">
+  <h1>Welkom Milan de Witte</h1>
+  <p>Bestuurskunde student</p>
+  <p>Klik hieronder om je tentamenresultaat te bekijken.</p>
+  <button onclick="showResult()">Bekijk resultaat</button>
+</div>
+
+<div class="container hidden" id="resultPage">
+  <h1>Tentamenresultaat</h1>
+  <p class="result">Gefeliciteerd! Je hebt het tentamen behaald (poging 1).</p>
+  <div class="grade" id="grade"></div>
+</div>
+
+<script>
+  function showResult() {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('resultPage').classList.remove('hidden');
+
+    // Random cijfer tussen 5.5 en 10
+    let grade = (Math.random() * (10 - 5.5) + 5.5).toFixed(1);
+    document.getElementById('grade').innerText = grade;
+  }
+</script>
+
+</body>
+</html>
